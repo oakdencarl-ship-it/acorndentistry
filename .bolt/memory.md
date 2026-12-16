@@ -6,6 +6,7 @@
 - Membership plans via "PracticePlan": Maintenance Plan (£22.30) and Enhanced Maintenance Plan (£33.90), plus private treatment fees listing.
 - Opening hours displayed; patients call the practice for emergency cover.
 - Homepage is a key marketing surface; Google review/social proof content under consideration for it.
+- Contact enquiries go to acorndentist@gmail.com.
 
 ## Brand personality & voice
 
@@ -22,17 +23,15 @@
 
 - Opening hours: Wed & Thu 9:30–17:00, Sat 9:00–17:00; Mon, Tue, Fri, Sun closed. Emergency cover possible on closed weekdays — patients should call.
 - Emergency-care reassurance wording added beneath contact page hours.
-- Contact form uses Netlify Forms (replaced Supabase-edge + Resend flow, removing the Resend key dependency):
-  - Hidden duplicate form in page HTML so Netlify detects it at deploy time.
-  - Same success/error messages retained; free tier = 100 submissions/month.
-- Netlify Forms routing fix (after live site still failed post-migration):
-  - Root cause: form posted to site root, where SPA catch-all redirect intercepted submissions as page loads, so Netlify never processed them.
-  - Fix: form now posts to a dedicated `/contact` path with its own redirect rule placed ahead of the catch-all; hidden form marker and rule confirmed in published output; build passes.
+- Contact form migrated to a mailto-based flow (replaced Netlify Forms, which had earlier replaced Supabase-edge + Resend):
+  - Form fields and design unchanged; on submit, the patient's default email app opens with the message pre-filled (name, contact details, service, message) addressed to the practice Gmail, with a helpful subject line.
+  - Green confirmation explains what happened; fallback text tells patients to email directly or call if the app doesn't open.
+  - Rationale: live testing showed Netlify returning "page not found" for every form post even after routing fixes — an account-side settings issue unfixable from code. Mailto removes that dependency; enquiries arrive as regular Gmail with no dashboard/notifications involved.
+  - All Netlify Forms plumbing removed (hidden form marker, /contact redirect rule).
 - SEO/meta overhaul completed on index.html:
   - 1200x630 OG/social image (~84 KB) replaces oversized 1.22 MB square logo (fixes LinkedIn size and WhatsApp <500 KB limit).
-  - Title ~54 chars; OG titles/descriptions trimmed; added apple-touch-icon, PNG/SVG favicons, site.webmanifest, twitter:site, updated JSON-LD references.
-- Deployment previously verified at acorndentistry.co.uk; routing fix (plus hours/SEO changes) goes live at next deploy — verify: test submission succeeds (green confirmation), enquiry appears in Netlify Forms tab and is emailed via Forms notification settings.
-- Build used as verification step; latest build passes.
+  - Title ~54 chars; OG titles/descriptions trimmed; added apple-touch-icon, PNG/SVM favicons, site.webmanifest, twitter:site, updated JSON-LD references.
+- Build used as verification step; latest build passes. Mailto change goes live at next deploy — verify it works on the live site.
 - Watch for parsing errors in private treatment fees data structures (recurring issue previously fixed).
 - Social links include a Facebook link (recently updated).
 - Google reviews on homepage: recommendation given — styled third-party widget (Trustindex/Elfsight) over Google native embed; awaiting user's choice. Note: any widget adds a third-party script.
@@ -42,9 +41,8 @@
 - Assume pricing figures and opening hours are current; confirm with practice on change.
 - Emergency cover times on closed days unspecified — left as "call the practice".
 - X/Twitter handle used in twitter:site not independently verified.
-- Netlify notification email address unconfirmed — verify enquiries reach the practice after deploy.
-- If test submission still fails after next deploy, need the exact on-screen error text to debug further.
+- Mailto approach caveat: relies on the patient having a configured desktop/mobile email app; some visitors may not. Watch feedback after deploy.
+- Supabase project still exists (and prior Netlify Forms setup abandoned); cleanup undecided.
 - Google reviews: user's preferred approach, whether a Trustindex/Elfsight account exists, and the practice's Google Business listing details — unconfirmed.
 - Full site scope (pages beyond pricing/contact, booking flows) not yet confirmed.
 - Deployment workflow undocumented; appears to be Netlify — confirm and verify live site after next deploy.
-- Supabase project still exists; keep or remove is undecided.
