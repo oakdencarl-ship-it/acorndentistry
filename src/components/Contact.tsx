@@ -61,12 +61,12 @@ const Contact = () => {
   };
 
   const openingHours = [
-    { day: 'Monday', hours: '8:00 AM - 6:00 PM' },
-    { day: 'Tuesday', hours: '8:00 AM - 6:00 PM' },
-    { day: 'Wednesday', hours: '8:00 AM - 6:00 PM' },
-    { day: 'Thursday', hours: '8:00 AM - 6:00 PM' },
-    { day: 'Friday', hours: '8:00 AM - 6:00 PM' },
-    { day: 'Saturday', hours: '9:00 AM - 3:00 PM' },
+    { day: 'Monday', hours: 'Closed' },
+    { day: 'Tuesday', hours: 'Closed' },
+    { day: 'Wednesday', hours: '9:30 AM - 5:00 PM' },
+    { day: 'Thursday', hours: '9:30 AM - 5:00 PM' },
+    { day: 'Friday', hours: 'Closed' },
+    { day: 'Saturday', hours: '9:00 AM - 5:00 PM' },
     { day: 'Sunday', hours: 'Closed' }
   ];
 
@@ -149,8 +149,9 @@ const Contact = () => {
               
               <div className="mt-6 p-4 bg-red-50 rounded-lg">
                 <p className="text-sm text-red-800">
-                  <strong>Emergency Care:</strong> For dental emergencies outside normal hours, 
-                  call our emergency line. We provide same-day appointments for urgent cases.
+                  <strong>Emergency Care:</strong> We are closed Monday, Tuesday and Friday, but can offer 
+                  emergency cover on those days where required — please call us. For urgent dental problems 
+                  outside these times, call our emergency line and we will do our best to see you the same day.
                 </p>
               </div>
             </div>

@@ -36,7 +36,7 @@ const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               </div>
               <div className="flex items-center gap-2 whitespace-nowrap">
                 <Clock className="h-4 w-4" />
-                <span>Mon-Fri: 8AM-6PM | Sat: 9AM-3PM</span>
+                <span>Wed &amp; Thu: 9:30AM-5PM | Sat: 9AM-5PM</span>
               </div>
             </div>
             <div className="hidden shrink-0 lg:block">

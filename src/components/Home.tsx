@@ -240,7 +240,7 @@ const Home: React.FC<HomeProps> = ({ setActiveTab }) => {
               <Clock className="w-6 h-6 mr-3" />
               <div className="text-left">
                 <p className="font-semibold">Opening Hours</p>
-                <p className="text-accent-300">Mon-Fri: 8AM-6PM</p>
+                <p className="text-accent-300">Wed &amp; Thu: 9:30AM-5PM | Sat: 9AM-5PM</p>
               </div>
             </div>
           </div>
