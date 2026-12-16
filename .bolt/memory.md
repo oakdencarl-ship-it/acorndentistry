@@ -25,7 +25,9 @@
   - HTML title shortened to ~54 chars; OG/social titles and descriptions trimmed to recommended lengths.
   - Added apple-touch-icon, 32x32/16x16 PNG favicons, SVG favicon, and site.webmanifest.
   - Added twitter:site with the practice's X handle; JSON-LD updated to reference new image files.
-- Deployment verified previously at acorndentistry.co.uk matching project code; SEO changes go live on next deploy — re-run SEO checker after deployment to confirm improved OG score.
+- Contact form fix: backend submission function referenced a stale/deleted Supabase project URL, causing generic errors on submit. Repointed to the project's active Supabase instance; insert verified with a test record (cleaned up afterwards). Form UI/fields were not at fault.
+- Contact enquiry notifications sent via Resend email service to acorndentist@gmail.com; current sender is Resend's trial address ("onboarding@resend.dev") — emails may be spam-filtered/limited until a domain sender (e.g. @acorndentistry.co.uk) is verified with Resend. DB saves work independently of email delivery.
+- Deployment verified previously at acorndentistry.co.uk matching project code; SEO and contact-form fixes go live on next deploy — re-verify both (OG score, form submission) afterwards.
 - Build used as verification step; latest build passes.
 - Watch for parsing errors in the private treatment fees data structures (recurring issue previously fixed).
 - Social links include a Facebook link (recently updated).
@@ -37,3 +39,4 @@
 - X/Twitter handle used in twitter:site not independently verified as correct.
 - Full site scope (pages beyond pricing/contact, booking flows) not yet confirmed.
 - Deployment workflow/pipeline undocumented; verify live site after next deploy.
+- Resend domain verification pending — confirm who owns/sets up the practice's email DNS.
