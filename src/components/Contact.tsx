@@ -24,23 +24,26 @@ const Contact = () => {
     e.preventDefault();
     setStatus('submitting');
 
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone || '',
+      service: formData.service || '',
+      message: formData.message,
+    };
+
     try {
-      const response = await fetch('/api/contact-submit', {
+      const response = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone || null,
-          service: formData.service || null,
-          message: formData.message,
-        }),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          'form-name': 'contact',
+          ...payload,
+        }).toString(),
       });
 
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || 'Failed to submit form');
+      if (!response.ok) {
+        throw new Error('Failed to submit form');
       }
 
       setStatus('success');
