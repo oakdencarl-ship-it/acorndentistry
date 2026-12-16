@@ -93,99 +93,6 @@ const Pricing: React.FC<PricingProps> = ({ setActiveTab }) => {
           </div>
         </div>
 
-        {/* Facial Aesthetics Pricing */}
-        <div className="mb-12">
-          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="mb-6 flex items-start gap-4 sm:items-center">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pink-100">
-                <Sparkles className="w-6 h-6 text-pink-600" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">Facial Aesthetics</h2>
-                <p className="text-gray-600">Professional aesthetic treatments by qualified dental professionals</p>
-              </div>
-            </div>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {facialAesthetics.map((item, index) => (
-                <div key={index} className="border border-pink-200 rounded-lg p-4 hover:border-pink-300 transition-colors">
-                  <h3 className="font-semibold text-gray-900 mb-2">{item.treatment}</h3>
-                  <p className="text-pink-600 font-bold text-lg">{item.price}</p>
-                </div>
-              ))}
-            </div>
-            
-            <div className="mt-6 p-4 bg-pink-50 rounded-lg">
-              <p className="text-sm text-pink-800">
-                <strong>Note:</strong> All completed facial aesthetic treatments include the comprehensive consultation fee. 
-                Results typically last 3-6 months for anti-wrinkle treatments and 6-12 months for skin boosters.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Sedation Pricing */}
-        <div className="mb-12">
-          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="mb-6 flex items-start gap-4 sm:items-center">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100">
-                <Zap className="w-6 h-6 text-green-600" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">Sedation Services</h2>
-                <p className="text-gray-600">Comfortable, anxiety-free dental treatment with IV sedation. Complete Consultation requires Comprehensive Examination.</p>
-              </div>
-            </div>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {sedationServices.map((item, index) => (
-                <div key={index} className="border border-green-200 rounded-lg p-4 hover:border-green-300 transition-colors">
-                  <h3 className="font-semibold text-gray-900 mb-2">{item.treatment}</h3>
-                  <p className="text-green-600 font-bold text-lg">{item.price}</p>
-                </div>
-              ))}
-            </div>
-            
-            <div className="mt-6 p-4 bg-green-50 rounded-lg">
-              <p className="text-sm text-green-800">
-                <strong>Important:</strong> IV sedation requires a consultation and medical assessment. 
-                You'll need someone to accompany you home after treatment. Fasting may be required.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Dental Hygiene Pricing */}
-        <div className="mb-12">
-          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="mb-6 flex items-start gap-4 sm:items-center">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100">
-                <Smile className="w-6 h-6 text-blue-600" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">Dental Hygiene</h2>
-                <p className="text-gray-600">Professional cleaning and preventive care services</p>
-              </div>
-            </div>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {hygieneServices.map((item, index) => (
-                <div key={index} className="border border-blue-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
-                  <h3 className="font-semibold text-gray-900 mb-2">{item.treatment}</h3>
-                  <p className="text-blue-600 font-bold text-lg">{item.price}</p>
-                </div>
-              ))}
-            </div>
-            
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-              <p className="text-sm text-blue-800">
-                <strong>Recommendation:</strong> Regular hygienist visits every 6 months help prevent 
-                gum disease and maintain optimal oral health. Deep cleaning may require multiple appointments.
-              </p>
-            </div>
-          </div>
-        </div>
-
         {/* Membership Options */}
         <div className="mb-12">
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
@@ -276,6 +183,99 @@ const Pricing: React.FC<PricingProps> = ({ setActiveTab }) => {
               <p className="text-sm text-accent-800">
                 <strong>Please note:</strong> Both plans are provided via PracticePlan and help spread the cost of your 
                 routine dental care into an easy monthly payment. Ask our team for full terms and to sign up.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Facial Aesthetics Pricing */}
+        <div className="mb-12">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mb-6 flex items-start gap-4 sm:items-center">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-pink-100">
+                <Sparkles className="w-6 h-6 text-pink-600" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Facial Aesthetics</h2>
+                <p className="text-gray-600">Professional aesthetic treatments by qualified dental professionals</p>
+              </div>
+            </div>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {facialAesthetics.map((item, index) => (
+                <div key={index} className="border border-pink-200 rounded-lg p-4 hover:border-pink-300 transition-colors">
+                  <h3 className="font-semibold text-gray-900 mb-2">{item.treatment}</h3>
+                  <p className="text-pink-600 font-bold text-lg">{item.price}</p>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-6 p-4 bg-pink-50 rounded-lg">
+              <p className="text-sm text-pink-800">
+                <strong>Note:</strong> All completed facial aesthetic treatments include the comprehensive consultation fee. 
+                Results typically last 3-6 months for anti-wrinkle treatments and 6-12 months for skin boosters.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Sedation Pricing */}
+        <div className="mb-12">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mb-6 flex items-start gap-4 sm:items-center">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100">
+                <Zap className="w-6 h-6 text-green-600" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Sedation Services</h2>
+                <p className="text-gray-600">Comfortable, anxiety-free dental treatment with IV sedation. Complete Consultation requires Comprehensive Examination.</p>
+              </div>
+            </div>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {sedationServices.map((item, index) => (
+                <div key={index} className="border border-green-200 rounded-lg p-4 hover:border-green-300 transition-colors">
+                  <h3 className="font-semibold text-gray-900 mb-2">{item.treatment}</h3>
+                  <p className="text-green-600 font-bold text-lg">{item.price}</p>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-6 p-4 bg-green-50 rounded-lg">
+              <p className="text-sm text-green-800">
+                <strong>Important:</strong> IV sedation requires a consultation and medical assessment. 
+                You'll need someone to accompany you home after treatment. Fasting may be required.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Dental Hygiene Pricing */}
+        <div className="mb-12">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mb-6 flex items-start gap-4 sm:items-center">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100">
+                <Smile className="w-6 h-6 text-blue-600" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Dental Hygiene</h2>
+                <p className="text-gray-600">Professional cleaning and preventive care services</p>
+              </div>
+            </div>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {hygieneServices.map((item, index) => (
+                <div key={index} className="border border-blue-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                  <h3 className="font-semibold text-gray-900 mb-2">{item.treatment}</h3>
+                  <p className="text-blue-600 font-bold text-lg">{item.price}</p>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+              <p className="text-sm text-blue-800">
+                <strong>Recommendation:</strong> Regular hygienist visits every 6 months help prevent 
+                gum disease and maintain optimal oral health. Deep cleaning may require multiple appointments.
               </p>
             </div>
           </div>
