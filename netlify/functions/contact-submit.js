@@ -1,5 +1,5 @@
-const SUPABASE_URL = 'https://qrqnxnfldvvtodxtntdo.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFycW54bmZsZHZ2dG9keHRudGRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4ODk1MjMsImV4cCI6MjEwNDQ2NTUyM30.GkMxo6AtSnILUXBgE_jpIhU1Iio9RFUJt3i-bGellJA';
+const SUPABASE_URL = 'https://iqghcupovwgdggurxfhn.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxZ2hjdXBvdndnZGdndXJ4ZmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MTc0OTksImV4cCI6MjExMjk5MzQ5OX0.kHFSo1Wel979zBHkgGKhgUa65oHcKLU2Ymg-lFiJIHo';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
