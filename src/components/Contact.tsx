@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Car, Train, Bus, Armchair as Wheelchair, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 
+const PRACTICE_EMAIL = 'acorndentist@gmail.com';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -24,28 +25,29 @@ const Contact = () => {
     e.preventDefault();
     setStatus('submitting');
 
-    const payload = {
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone || '',
-      service: formData.service || '',
-      message: formData.message,
+    const serviceLabels: Record<string, string> = {
+      checkup: 'Routine Check-up',
+      cleaning: 'Professional Cleaning',
+      whitening: 'Teeth Whitening',
+      cosmetic: 'Cosmetic Dentistry',
+      orthodontics: 'Orthodontics',
+      emergency: 'Emergency Care',
+      other: 'Other',
     };
 
+    const subject = `Website enquiry from ${formData.name}${formData.service ? ` (${serviceLabels[formData.service] || formData.service})` : ''}`;
+    const bodyParts = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      formData.phone ? `Phone: ${formData.phone}` : '',
+      formData.service ? `Service of interest: ${serviceLabels[formData.service] || formData.service}` : '',
+      '',
+      formData.message,
+    ];
+    const mailtoUrl = `mailto:${PRACTICE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyParts.filter(Boolean).join('\n'))}`;
+
     try {
-      const response = await fetch('/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          'form-name': 'contact',
-          ...payload,
-        }).toString(),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to submit form');
-      }
-
+      window.location.href = mailtoUrl;
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', service: '', message: '' });
     } catch (err: unknown) {
@@ -58,7 +60,7 @@ const Contact = () => {
       } else if (typeof err === 'string') {
         msg = err;
       }
-      setErrorMessage(`We could not send your message (${msg}). Please try again, or call us on 01704 544 479.`);
+      setErrorMessage(`We could not open your email app (${msg}). Please email us directly at ${PRACTICE_EMAIL} or call us on 01704 544 479.`);
       setStatus('error');
     }
   };
@@ -123,8 +125,8 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
                     <p className="text-gray-600">
-                      <a href="mailto:acorndentist@gmail.com" className="text-primary-600 hover:underline">
-                        acorndentist@gmail.com
+                      <a href={`mailto:${PRACTICE_EMAIL}`} className="text-primary-600 hover:underline">
+                        {PRACTICE_EMAIL}
                       </a>
                     </p>
                   </div>
@@ -219,9 +221,10 @@ const Contact = () => {
               <div className="mb-6 flex items-start gap-3 bg-green-50 border border-green-200 rounded-lg p-4">
                 <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-semibold text-green-900">Message sent successfully!</h3>
+                  <h3 className="font-semibold text-green-900">Your email app should be opening!</h3>
                   <p className="text-sm text-green-800 mt-1">
-                    Thank you for contacting us. We typically respond within 24 hours during business days.
+                    Your message is ready to send — just press send in your email app. If it didn't open, 
+                    email us directly at {PRACTICE_EMAIL} or call 01704 544 479.
                   </p>
                   <button
                     onClick={() => setStatus('idle')}
@@ -246,6 +249,9 @@ const Contact = () => {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              <p className="text-sm text-gray-500 -mt-2 mb-4">
+                Fill in your details below and press Send — your email app will open with the message ready to send to us.
+              </p>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -344,7 +350,7 @@ const Contact = () => {
                   {status === 'submitting' ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      Sending...
+                      Opening Email...
                     </>
                   ) : (
                     'Send Message'
