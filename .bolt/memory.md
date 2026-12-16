@@ -20,14 +20,16 @@
 
 - Opening hours: Wed & Thu 9:30–17:00, Sat 9:00–17:00; Mon, Tue, Fri, Sun closed. Emergency cover possible on closed weekdays — patients should call.
 - Emergency-care reassurance wording added beneath contact page hours.
+- Contact form now uses Netlify Forms (replaced Supabase-edge + Resend email flow, removing the Resend key dependency):
+  - Hidden duplicate form added in page HTML so Netlify detects it at deploy time (Netlify requirement).
+  - Old form-sending helper, email sender, and related settings removed; DB/Supabase archive save removed from the send path.
+  - Same success/error messages retained for patients.
+  - Netlify emails submissions to the address on the site's Netlify account (configured in Forms settings); enquiries viewable under the Forms tab; free tier = 100 submissions/month.
 - SEO/meta overhaul completed on index.html:
-  - New 1200x630 OG/social image (~84 KB) replaces oversized 1.22 MB square logo (fixes LinkedIn size and WhatsApp <500 KB limit).
-  - HTML title shortened to ~54 chars; OG/social titles and descriptions trimmed to recommended lengths.
-  - Added apple-touch-icon, 32x32/16x16 PNG favicons, SVG favicon, and site.webmanifest.
-  - Added twitter:site with the practice's X handle; JSON-LD updated to reference new image files.
-- Contact form fix: backend submission function referenced a stale/deleted Supabase project URL, causing generic errors on submit. Repointed to the project's active Supabase instance; insert verified with a test record (cleaned up afterwards). Form UI/fields were not at fault.
-- Contact enquiry notifications sent via Resend email service to acorndentist@gmail.com; current sender is Resend's trial address ("onboarding@resend.dev") — emails may be spam-filtered/limited until a domain sender (e.g. @acorndentistry.co.uk) is verified with Resend. DB saves work independently of email delivery.
-- Deployment verified previously at acorndentistry.co.uk matching project code; SEO and contact-form fixes go live on next deploy — re-verify both (OG score, form submission) afterwards.
+  - 1200x630 OG/social image (~84 KB) replaces oversized 1.22 MB square logo (fixes LinkedIn size and WhatsApp <500 KB limit).
+  - HTML title ~54 chars; OG titles/descriptions trimmed to recommended lengths.
+  - Added apple-touch-icon, PNG favicons, SVG favicon, site.webmanifest; twitter:site with practice's X handle; JSON-LD references new image files.
+- Deployment verified previously at acorndentistry.co.uk matching project code; Netlify Forms change goes live on next deploy — afterwards verify form submissions arrive in Netlify dashboard/notifications and re-check OG/social score.
 - Build used as verification step; latest build passes.
 - Watch for parsing errors in the private treatment fees data structures (recurring issue previously fixed).
 - Social links include a Facebook link (recently updated).
@@ -37,6 +39,7 @@
 - Assume pricing figures and opening hours are current; confirm with practice on change.
 - Emergency cover times on closed days unspecified — left as "call the practice".
 - X/Twitter handle used in twitter:site not independently verified as correct.
+- Notification email address on the practice's Netlify account not confirmed — verify enquiries reach the practice after deploy.
 - Full site scope (pages beyond pricing/contact, booking flows) not yet confirmed.
-- Deployment workflow/pipeline undocumented; verify live site after next deploy.
-- Resend domain verification pending — confirm who owns/sets up the practice's email DNS.
+- Deployment workflow/pipeline undocumented; appears to be Netlify (given Forms choice) — confirm and verify live site after next deploy.
+- Supabase project still exists (was active before this change); whether to keep or remove it is undecided.
